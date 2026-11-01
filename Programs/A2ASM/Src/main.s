@@ -29,11 +29,12 @@ main
     ldr     R0,=VariableA   ; Anw01
     ldrb    R2,[R0]         ; Anw02
     ldrb    R3,[R0,#1]      ; Anw03
-    lsl     R2, #8          ; Anw04
+    lsl     R2, #8          ; 
+    mov     R4, #5          ; Anw04
     orr     R2, R3          ; Anw05
     strh    R2,[R0]         ; Anw06 
     
-;* const in var C
+;* const in var
     mov     R5,#ConstByteA  ; Takes value from ConstByteA (hardcoded) and writes it into R5
     ldr     R4,=VariableC   ; Loads hardcoded address of VariableC into R4
     strh    R5,[R4]         ; Stores halfword from R5 into address held in R4

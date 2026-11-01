@@ -18,7 +18,7 @@ PERIPH_BASE         equ 0x40000000
 AHB1PERIPH_BASE     equ (PERIPH_BASE + 0x00020000)
 GPIOD_BASE          equ (AHB1PERIPH_BASE + 0x0C00)
     
-GPIO_D_SET          equ (GPIOD_BASE + 0xc)
+GPIO_D_SET          equ (GPIOD_BASE + 0x18)
 GPIO_D_CLR          equ (GPIOD_BASE + 0x1A)
     
 
@@ -33,7 +33,7 @@ main
 ;*  MOV     R0, #0x01           ; load mask 0b0001
 ;*  MOV     R1, #0x02           ; load mask 0b0010
 ;*  MOV     R2, #0x40           ; load mask 0b0100
-    MOV     R3, #0xb          ; load mask 0b1000
+    MOV     R3, #0xb          ; load mask 0b100
 
     ; Set LED
   STRB    R3, [R6]    ; switch on LED D14 (D9, D8 switch on)
