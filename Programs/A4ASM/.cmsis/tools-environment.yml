@@ -6,6 +6,7 @@ cmsis-tools-environment:
         path:
             - c:/Users/user/.vscode/extensions/arm.vscode-cmsis-debugger-1.10.1-win32-x64/tools/pyocd
             - c:/Users/user/.vscode/extensions/arm.cmsis-csolution-1.74.0-win32-x64/tools/cmsis-toolbox/bin
+            - c:/Users/user/.vcpkg/artifacts/2139c4c6/debuggers.arm.armdbg/6.12.0/bin
             - c:/Users/user/.vscode/extensions/arm.vscode-cmsis-debugger-1.10.1-win32-x64/tools/gdb/bin
         variables:
             AC6_TOOLCHAIN_6_24_0: C:/vcpkg/downloads/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/bin
@@ -26,6 +27,13 @@ cmsis-tools-environment:
               id: arm.cmsis-csolution
           directory: c:/Users/user/.vscode/extensions/arm.cmsis-csolution-1.74.0-win32-x64/tools/cmsis-toolbox/bin
           manual: https://open-cmsis-pack.github.io/cmsis-toolbox/
+        - name: debuggers.arm.armdbg
+          version: 6.12.0
+          origin: installed
+          provider:
+              type: vcpkg
+              id: arm.environment-manager
+          directory: c:/Users/user/.vcpkg/artifacts/2139c4c6/debuggers.arm.armdbg/6.12.0
         - name: Arm GNU GDB
           version: 15.3.1
           origin: built-in
@@ -34,9 +42,3 @@ cmsis-tools-environment:
               id: arm.vscode-cmsis-debugger
           directory: c:/Users/user/.vscode/extensions/arm.vscode-cmsis-debugger-1.10.1-win32-x64/tools/gdb/bin
           manual: https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain
-        - name: debuggers.arm.armdbg\6.12.0\bin
-          origin: installed
-          provider:
-              type: vcpkg
-              id: arm.environment-manager
-          directory: c:/Users/user/.vcpkg/artifacts/2139c4c6/debuggers.arm.armdbg/6.12.0
