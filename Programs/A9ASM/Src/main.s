@@ -54,11 +54,44 @@ INIT_TIME_TEXT      DCB     "00:00.00", 0
     EXPORT main [CODE]
 
 main    PROC
-	BL initITSboard 
-	MOV R0, #0x7
-      bl setLEDs
-   MOV R0, #0x770
-      bl setLEDs
+        ; --- Initialisierung der Hardware ---
+        BL      initITSboard
+        LDR     R1, =DEFAULT_BRIGHTNESS
+        LDRH    R0, [R1]
+        BL      GUI_init
+        BL      initTimer
+
+        LDR     R1, =TIM2_PSC               ; Prescaler so einstellen, dass 1 Tick = 10 us
+        MOV     R0, #(90*10-1)
+        STRH    R0, [R1]
+
+        LDR     R1, =TIM2_ERG               ; Timer neu starten
+        MOV     R0, #0x01
+        STRH    R0, [R1]                    ; Set UG Bit
+
+        MOV     R0, #24
+        BL      lcdSetFont
+
+        ; --- Initiale Display-Ausgabe testen ---
+        MOV     R0, #2                      ; X-Position = 2
+        MOV     R1, #2                      ; Y-Position = 2
+        BL      lcdGotoXY
+        LDR     R0, =HEADER_TEXT
+        BL      lcdPrintS
+
+        MOV     R0, #2                      ; X-Position = 2
+        MOV     R1, #4                      ; Y-Position = 4
+        BL      lcdGotoXY
+        LDR     R0, =INIT_TIME_TEXT
+        BL      lcdPrintS
+
+;--------------------------------------------
+; Super-Loop (Woche 7 I/O-Test)
+;--------------------------------------------
+superloop
+        BL      readButtons                 ; R0 <- Bitmaske der gedrueckten Taster (1 = gedrueckt)
+        BL      setLEDs                     ; Schaltet LEDs D8..D15 passend zu R0 ein/aus
+        B       superloop
         ENDP
 
 ;-------------------------------------------------------------------------------
